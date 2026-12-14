@@ -148,3 +148,42 @@ fn relocates_nested_definitions_and_reference_suffixes() -> Result<(), OpenApiEr
     assert!(json["components"]["schemas"]["Parent"].get("$defs").is_none());
     Ok(())
 }
+
+struct EmbeddedDialectResource;
+
+impl JsonSchema for EmbeddedDialectResource {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "EmbeddedDialectResource".into()
+    }
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema {
+        schemars::json_schema!({
+            "type": "object",
+            "properties": {
+                "legacy": {"$ref": "#/$defs/LegacyTuple"}
+            },
+            "$defs": {
+                "LegacyTuple": {
+                    "$id": "https://example.com/schemas/legacy-tuple.json",
+                    "$schema": "http://json-schema.org/draft-07/schema#",
+                    "type": "array",
+                    "items": [{"type": "string"}, {"type": "integer"}]
+                }
+            }
+        })
+    }
+}
+
+#[test]
+fn preserves_dialect_on_embedded_id_resources() -> Result<(), OpenApiError> {
+    let mut doc = OpenApiDocument::new("Library", "1.0");
+    let name = doc.register_schema::<EmbeddedDialectResource>()?;
+    let legacy = &doc.components.schemas["LegacyTuple"];
+    assert_eq!(legacy["$id"], "https://example.com/schemas/legacy-tuple.json");
+    assert_eq!(legacy["$schema"], "http://json-schema.org/draft-07/schema#");
+    assert_eq!(
+        doc.components.schemas[&name]["properties"]["legacy"]["$ref"],
+        "#/components/schemas/LegacyTuple"
+    );
+    doc.validate()
+}

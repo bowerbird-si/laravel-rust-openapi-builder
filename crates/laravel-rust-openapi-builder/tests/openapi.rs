@@ -344,10 +344,23 @@ fn validates_schema_references_in_each_schema_position() -> Result<(), OpenApiEr
         broken.validate(),
         Err(OpenApiError::DanglingSchemaRef(_))
     ));
-    let leaf = json!({"properties": {"id": {"type": "integer"}}});
+    let leaf =
+        json!({"type": "object", "properties": {"id": {"type": "integer"}}, "additionalProperties": false});
+    let non_schema_ref = doc()
+        .schema("Book", leaf.clone())
+        .schema("Bad", json!({"$ref": "#/components/schemas/Book/type"}));
+    assert!(matches!(
+        non_schema_ref.validate(),
+        Err(OpenApiError::DanglingSchemaRef(reference)) if reference == "#/components/schemas/Book/type"
+    ));
+
     let valid = doc()
         .schema("Book", leaf)
         .schema("Books", nested("#/components/schemas/%42ook/properties/id"))
+        .schema(
+            "BoolTarget",
+            json!({"$ref": "#/components/schemas/Book/additionalProperties"}),
+        )
         .schema(
             "Example",
             json!({"examples": [{"$ref": "#/components/schemas/Literal"}]}),

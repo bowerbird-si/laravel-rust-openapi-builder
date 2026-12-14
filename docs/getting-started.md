@@ -7,7 +7,7 @@
 
 ## Installation
 
-The Laravel route example below assumes an existing Laravel for Rust 0.3 application with `laravel-rust` and `serde` (`derive`). Add `laravel-rust-openapi-builder` alongside them:
+The Laravel route example below assumes an existing Laravel for Rust 0.3 application with `laravel-rust`, `serde` (`derive`), and `schemars = "1"` (required directly whenever you use `#[derive(JsonSchema)]`). Add `laravel-rust-openapi-builder` alongside them:
 
 ```bash
 cargo add laravel-rust-openapi-builder

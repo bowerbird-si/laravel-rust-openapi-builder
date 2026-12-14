@@ -9,7 +9,7 @@ OpenAPI 3.1 requires every `{param}` segment in a path template to have a matchi
 
 ## `OpenApiError::DanglingSchemaRef` or `OpenApiError::MissingSecurityScheme`
 
-`validate()` checks every local `#/components/schemas/<Name>` `$ref` and every security requirement name before serializing.
+`validate()` checks every local `#/components/schemas/<Name>` component `$ref` (verifying it resolves to a JSON Schema object or boolean) and every security requirement name before serializing. Non-component pointers (such as manually written `#/$defs/...` or external URLs) are not resolved by `validate()`.
 
 - Register component schemas with `.schema(name, value)` or `.register_schema::<T>()` (and use the returned name in `SchemaRef::ref_to(name)` / `ResponseObject::json_ref(desc, name)` in case a numeric suffix was assigned on a name collision).
 - Register security schemes with `.security_scheme(name, scheme)` before referencing them in `.default_security(name, scopes)` or on an operation.

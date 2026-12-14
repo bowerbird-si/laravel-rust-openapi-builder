@@ -12,8 +12,11 @@ OpenAPI 3.1 document builder with Draft 2020-12 JSON Schema derivation (`schemar
 [dependencies]
 laravel-rust = "0.3"
 laravel-rust-openapi-builder = "0.1"
+schemars = "1"
 serde = { version = "1", features = ["derive"] }
 ```
+
+> Note: `#[derive(JsonSchema)]` expands to `::schemars::...`, so add `schemars = "1"` as a direct dependency when using the derive macro in your own crate.
 
 ```rust
 use laravel::Application;
@@ -98,7 +101,7 @@ laravel-rust-openapi-builder = { version = "0.1", default-features = false }
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-20 tests (counted by `kit readme`)
+21 tests (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

@@ -16,11 +16,11 @@ text = "Import routes from Application::routes() with prefix and exclusion filte
 
 [[feature]]
 title = "Pre-Rendered /openapi.json Serving"
-text = "serve_openapi_json validates and serializes the spec once, serving application/openapi+json; charset=utf-8 with public caching headers or standalone without Laravel."
+text = "With the laravel feature, serve_openapi_json validates and serializes the spec once as application/openapi+json; charset=utf-8. Standalone mode builds, validates, and serializes OpenAPI 3.1.0 JSON without Laravel."
 
 [[example]]
 title = "Import Laravel Routes and Derive Schemas"
-text = "Introspect a Laravel 0.3 RouteTable, register JsonSchema structs, enrich an operation, and validate the OpenAPI 3.1.0 JSON output."
+text = "Introspect a Laravel 0.3 RouteTable, register JsonSchema structs (add schemars = \"1\" alongside serde when using #[derive(JsonSchema)]), enrich an operation, and validate the OpenAPI 3.1.0 JSON output."
 lang = "rust"
 code = """
 use laravel::Application;

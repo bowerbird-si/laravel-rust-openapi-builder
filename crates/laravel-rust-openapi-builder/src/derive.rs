@@ -123,11 +123,11 @@ fn extract_definitions(
     let Some(schema) = value.as_object_mut() else {
         return;
     };
-    schema.remove("$schema");
-    // Embedded resources have their own reference base and definitions.
+    // Embedded resources have their own reference base, dialect, and definitions.
     if schema.contains_key("$id") {
         return;
     }
+    schema.remove("$schema");
     if let Some(Value::Object(entries)) = schema.remove("$defs") {
         for (name, mut definition) in entries {
             let location = format!("{pointer}/$defs/{}", escape_token(&name));

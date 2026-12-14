@@ -348,7 +348,7 @@ fn validate_schema(doc: &OpenApiDocument, schema: &Value) -> Result<(), OpenApiE
                     .as_ref()
                     .and_then(|_| doc.components.schemas.get(&unescape_token(name)))
                     .and_then(|value| value.pointer(suffix));
-                if target.is_none() {
+                if !matches!(target, Some(Value::Object(_) | Value::Bool(_))) {
                     return Err(OpenApiError::DanglingSchemaRef(reference.to_owned()));
                 }
             }
