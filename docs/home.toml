@@ -1,0 +1,77 @@
+tagline = "OpenAPI 3.1 document builder with JSON Schema derivation and Laravel for Rust route introspection."
+lead = "Builds validated, deterministic OpenAPI 3.1.0 documents with Draft 2020-12 schemars derivation and Laravel for Rust 0.3 RouteTable introspection and JSON serving."
+install = "cargo add laravel-rust-openapi-builder"
+
+[[feature]]
+title = "Validated OpenAPI 3.1.0"
+text = "Deterministic BTreeMap JSON serialization with structural checks for path templates, required path parameters, unique operationIds, local schema refs, and security schemes."
+
+[[feature]]
+title = "Draft 2020-12 Schema Derivation"
+text = "Derive JsonSchema with schemars 1, register types with register_schema::<T>(), hoist nested $defs into components.schemas, and rewrite local $ref pointers automatically."
+
+[[feature]]
+title = "Laravel 0.3 Route Introspection"
+text = "Import routes from Application::routes() with prefix and exclusion filters, optional parameter expansion, automatic operationIds, and preservation of manually enriched operations."
+
+[[feature]]
+title = "Pre-Rendered /openapi.json Serving"
+text = "serve_openapi_json validates and serializes the spec once, serving application/openapi+json; charset=utf-8 with public caching headers or standalone without Laravel."
+
+[[example]]
+title = "Import Laravel Routes and Derive Schemas"
+text = "Introspect a Laravel 0.3 RouteTable, register JsonSchema structs, enrich an operation, and validate the OpenAPI 3.1.0 JSON output."
+lang = "rust"
+code = """
+use laravel::Application;
+use laravel_rust_openapi_builder::{
+    HttpMethod, JsonSchema, OpenApiDocument, RequestBody, ResponseObject,
+    laravel::RouteImportOptions,
+};
+use serde::Serialize;
+
+#[derive(JsonSchema, Serialize)]
+struct NewBook {
+    title: String,
+}
+
+#[derive(JsonSchema, Serialize)]
+struct Book {
+    id: u64,
+    title: String,
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = Application::configure()
+        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .with_routing(|routing, _| {
+            routing.routes(|router| {
+                router.get("/api/books/{id}", || async { "book" });
+                router.post("/api/books", || async { "created" });
+            });
+        })
+        .try_create()?;
+
+    let mut doc = OpenApiDocument::new("Library", "1.0");
+    doc.import_laravel_routes(
+        app.routes(),
+        &RouteImportOptions::default()
+            .with_prefix("/api")
+            .with_default_tag("Books"),
+    )?;
+    let input = doc.register_schema::<NewBook>()?;
+    let book = doc.register_schema::<Book>()?;
+    if let Some(create) = doc.operation_mut(HttpMethod::Post, "/api/books") {
+        create.summary = Some("Add a book".into());
+        create.request_body = Some(RequestBody::json_ref(input).required(true));
+        create.responses.clear();
+        create
+            .responses
+            .insert("201".into(), ResponseObject::json_ref("Created", book));
+    }
+
+    let json = doc.to_json()?;
+    println!("{} bytes", json.len());
+    Ok(())
+}
+"""

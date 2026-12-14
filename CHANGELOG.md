@@ -1,11 +1,15 @@
 # Changelog
 
-All notable changes to this package. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the package standards'
-versioning rules: while the version is `0.x`, a minor release may break, a patch never does.
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Added
 
-- The package scaffold.
+- OpenAPI 3.1.0 document model (`OpenApiDocument`, `OpenApiInfo`, `Server`, `Tag`, `PathItem`, `Operation`, `Parameter`, `ParameterLocation`, `RequestBody`, `MediaTypeObject`, `ResponseObject`, `HeaderObject`, `Components`, `SecurityScheme`, `SchemaRef`, `HttpMethod`) with deterministic `BTreeMap` serialization and structural validation (`validate()`, `to_json()`, `to_json_pretty()`).
+- Optional Draft 2020-12 JSON Schema derivation (`schemars` default feature) re-exporting `JsonSchema` with `register_schema`, `register_schema_named`, and `with_schema`, hoisting `$defs` into `components.schemas` and rewriting local `$ref` pointers with deterministic collision suffixes.
+- Optional Laravel for Rust 0.3 integration (`laravel` default feature) providing `laravel::import_routes` / `OpenApiDocument::import_laravel_routes`, `laravel::RouteImportOptions`, `laravel::openapi_response`, `laravel::serve_openapi_json`, and `OPENAPI_JSON_CONTENT_TYPE`.
+- Runnable `quickstart` (framework-free) and `laravel_routes` examples and integration tests covering OpenAPI validation, `schemars` derivation, and live Laravel HTTP serving.

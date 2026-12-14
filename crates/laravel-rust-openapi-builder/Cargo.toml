@@ -14,7 +14,24 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 
+[features]
+default = ["laravel", "schemars"]
+laravel = ["dep:laravel-rust"]
+schemars = ["dep:schemars"]
+
 [dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+laravel-rust = { version = "0.3", default-features = false, optional = true }
+schemars = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "time"] }
+
+[[example]]
+name = "laravel_routes"
+required-features = ["laravel", "schemars"]
 
 [lints]
 workspace = true

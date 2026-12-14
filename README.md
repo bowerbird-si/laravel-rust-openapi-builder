@@ -1,45 +1,104 @@
 # laravel-rust-openapi-builder
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-openapi-builder/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/docs/index.md) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-openapi-builder/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/openapi-builder/) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/src/lib.rs)
 <!-- /kit:badges -->
 
-OpenAPI 3.1 document builder with JSON Schema derivation and Laravel for Rust route introspection.
-
-**Status:** in development, not released yet.
+OpenAPI 3.1 document builder with Draft 2020-12 JSON Schema derivation (`schemars` 1) and Laravel for Rust 0.3 route introspection (`RouteTable`) and serving.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-openapi-builder = { git = "https://github.com/bowerbird-si/laravel-rust-openapi-builder" }
+laravel-rust = "0.3"
+laravel-rust-openapi-builder = "0.1"
+serde = { version = "1", features = ["derive"] }
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+use laravel::Application;
+use laravel_rust_openapi_builder::{
+    HttpMethod, JsonSchema, OpenApiDocument, RequestBody, ResponseObject,
+    laravel::RouteImportOptions,
+};
+use serde::Serialize;
 
-fn main() {
-    println!("laravel-rust-openapi-builder {}", laravel_rust_openapi_builder::version());
+#[derive(JsonSchema, Serialize)]
+struct NewBook {
+    title: String,
+}
+
+#[derive(JsonSchema, Serialize)]
+struct Book {
+    id: u64,
+    title: String,
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = Application::configure()
+        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .with_routing(|routing, _| {
+            routing.routes(|router| {
+                router.get("/api/books/{id}", || async { "book" });
+                router.post("/api/books", || async { "created" });
+            });
+        })
+        .try_create()?;
+
+    let mut doc = OpenApiDocument::new("Library", "1.0");
+    let count = doc.import_laravel_routes(
+        app.routes(),
+        &RouteImportOptions::default()
+            .with_prefix("/api")
+            .with_default_tag("Books"),
+    )?;
+    let input = doc.register_schema::<NewBook>()?;
+    let book = doc.register_schema::<Book>()?;
+    let create = doc
+        .operation_mut(HttpMethod::Post, "/api/books")
+        .ok_or("missing imported POST operation")?;
+    create.summary = Some("Add a book".into());
+    create.request_body = Some(RequestBody::json_ref(input).required(true));
+    create.responses.clear();
+    create
+        .responses
+        .insert("201".into(), ResponseObject::json_ref("Created", book));
+
+    let json = doc.to_json()?;
+    println!(
+        "OpenAPI 3.1.0 | {count} Laravel operations | {} schemas | {} JSON bytes",
+        doc.components.schemas.len(),
+        json.len()
+    );
+    Ok(())
 }
 ```
 
-The same program is [`crates/laravel-rust-openapi-builder/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/examples/quickstart.rs);
-CI builds and runs it.
+See [`crates/laravel-rust-openapi-builder/examples/laravel_routes.rs`](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/examples/laravel_routes.rs) and the framework-free walkthrough in [`crates/laravel-rust-openapi-builder/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/examples/quickstart.rs); CI builds and runs both examples.
 
-## Installation and configuration
+For framework-free usage without `laravel-rust` or `schemars`:
 
-See the [guide](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/docs/index.md).
+```toml
+[dependencies]
+laravel-rust-openapi-builder = { version = "0.1", default-features = false }
+```
+
+## Documentation
+
+- [Getting Started](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/docs/getting-started.md) — installation, Laravel route introspection, and schema derivation
+- [Cookbook](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/docs/cookbook.md) — serving `/openapi.json`, security schemes, preserving manual operations, and standalone usage
+- [Troubleshooting](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/docs/troubleshooting.md) — validation errors, fallback routes, and `HEAD` handling
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-openapi-builder` | none | — | — | 1.99 |
+| `laravel-rust-openapi-builder` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-1 tests (counted by `kit readme`)
+20 tests (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
@@ -49,12 +108,12 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blo
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
 features. Contributions written with AI coding agents are welcome too; please say what you checked. Run
-`scripts/kit ci` before opening a pull request, and see [CONTRIBUTING.md](CONTRIBUTING.md). If you aren't
+`scripts/kit ci` before opening a pull request, and see [CONTRIBUTING.md](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/CONTRIBUTING.md). If you aren't
 sure, open an issue first.
 
 ## Credits
 
-Built for Laravel for Rust.
+Built for Laravel for Rust with optional `schemars` JSON Schema derivation.
 
 ## Status and licence
 
