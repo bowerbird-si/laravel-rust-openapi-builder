@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-openapi-builder"
+description = "OpenAPI 3.1 document builder with JSON Schema derivation and Laravel for Rust route introspection. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-openapi-builder"
+readme = "README.md"
+keywords = ["laravel", "openapi-builder"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
