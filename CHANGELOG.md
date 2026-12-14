@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - OpenAPI 3.1.0 document model (`OpenApiDocument`, `OpenApiInfo`, `Server`, `Tag`, `PathItem`, `Operation`, `Parameter`, `ParameterLocation`, `RequestBody`, `MediaTypeObject`, `ResponseObject`, `HeaderObject`, `Components`, `SecurityScheme`, `SchemaRef`, `HttpMethod`) with deterministic `BTreeMap` serialization and structural validation (`validate()`, `to_json()`, `to_json_pretty()`).
