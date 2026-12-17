@@ -1,5 +1,5 @@
 tagline = "OpenAPI 3.1 document builder with JSON Schema derivation and Laravel for Rust route introspection."
-lead = "Builds validated, deterministic OpenAPI 3.1.0 documents with Draft 2020-12 schemars derivation and Laravel for Rust 0.3 RouteTable introspection and JSON serving."
+lead = "Builds validated, deterministic OpenAPI 3.1.0 documents with Draft 2020-12 schemars derivation and Laravel for Rust 0.4 RouteTable introspection and JSON serving."
 install = "cargo add laravel-rust-openapi-builder"
 
 [[feature]]
