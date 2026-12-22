@@ -16,7 +16,7 @@ OpenAPI 3.1 requires every `{param}` segment in a path template to have a matchi
 
 ## Routes Ending in `/{fallback}` Are Skipped by `import_laravel_routes`
 
-Laravel for Rust 0.3 represents registered fallback handlers in `RouteTable` as `GET` + `HEAD` routes ending in `/{fallback}`. Because `RouteInfo` reports identical metadata for fallbacks and ordinary `GET` routes ending in `/{fallback}`, `import_laravel_routes` skips both. Add any intentional `/{fallback}` endpoint manually via `OpenApiDocument::operation(...)` or rename the parameter.
+Laravel for Rust 0.5 represents registered fallback handlers in `RouteTable` as `GET` + `HEAD` routes ending in `/{fallback}`. Because `RouteInfo` reports identical metadata for fallbacks and ordinary `GET` routes ending in `/{fallback}`, `import_laravel_routes` skips both. Add any intentional `/{fallback}` endpoint manually via `OpenApiDocument::operation(...)` or rename the parameter.
 
 ## `HEAD` Operations Not Imported by Default
 

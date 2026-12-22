@@ -1,5 +1,5 @@
 tagline = "OpenAPI 3.1 document builder with JSON Schema derivation and Laravel for Rust route introspection."
-lead = "Builds validated, deterministic OpenAPI 3.1.0 documents with Draft 2020-12 schemars derivation and Laravel for Rust 0.4 RouteTable introspection and JSON serving."
+lead = "Builds validated, deterministic OpenAPI 3.1.0 documents with Draft 2020-12 schemars derivation and Laravel for Rust 0.5 RouteTable introspection and JSON serving."
 install = "cargo add laravel-rust-openapi-builder"
 
 [[feature]]
@@ -11,7 +11,7 @@ title = "Draft 2020-12 Schema Derivation"
 text = "Derive JsonSchema with schemars 1, register types with register_schema::<T>(), hoist nested $defs into components.schemas, and rewrite local $ref pointers automatically."
 
 [[feature]]
-title = "Laravel 0.3 Route Introspection"
+title = "Laravel 0.5 Route Introspection"
 text = "Import routes from Application::routes() with prefix and exclusion filters, optional parameter expansion, automatic operationIds, and preservation of manually enriched operations."
 
 [[feature]]
@@ -20,7 +20,7 @@ text = "With the laravel feature, serve_openapi_json validates and serializes th
 
 [[example]]
 title = "Import Laravel Routes and Derive Schemas"
-text = "Introspect a Laravel 0.3 RouteTable, register JsonSchema structs (add schemars = \"1\" alongside serde when using #[derive(JsonSchema)]), enrich an operation, and validate the OpenAPI 3.1.0 JSON output."
+text = "Introspect a Laravel 0.5 RouteTable, register JsonSchema structs (add schemars = \"1\" alongside serde when using #[derive(JsonSchema)]), enrich an operation, and validate the OpenAPI 3.1.0 JSON output."
 lang = "rust"
 code = """
 use laravel::Application;

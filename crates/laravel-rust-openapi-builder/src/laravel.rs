@@ -87,7 +87,7 @@ impl RouteImportOptions {
 /// Import and validate a Laravel route table, returning the number of operations inserted or replaced.
 ///
 /// Optional trailing segments produce one path per accepted length. Fallback markers and
-/// catch-all routes are skipped. Laravel 0.3 represents fallbacks as `GET` and `HEAD` routes
+/// catch-all routes are skipped. Laravel 0.5 represents fallbacks as `GET` and `HEAD` routes
 /// ending in `/{fallback}`. Ordinary routes with the same metadata are skipped too.
 /// Routes that share a method and path across domains use the same OpenAPI operation.
 /// If validation fails, the document is left untouched.

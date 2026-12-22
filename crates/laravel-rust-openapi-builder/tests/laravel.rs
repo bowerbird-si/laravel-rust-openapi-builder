@@ -1,4 +1,4 @@
-//! Exercise Laravel 0.3 route discovery and the published HTTP response.
+//! Exercise Laravel 0.5 route discovery and the published HTTP response.
 
 #![cfg(feature = "laravel")]
 

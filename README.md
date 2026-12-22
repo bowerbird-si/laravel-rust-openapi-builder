@@ -1,17 +1,17 @@
 # laravel-rust-openapi-builder
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-openapi-builder/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-openapi-builder?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-openapi-builder) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-openapi-builder?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-openapi-builder) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-openapi-builder/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-openapi-builder?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-openapi-builder) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-openapi-builder?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-openapi-builder) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-openapi-builder/blob/main/crates/laravel-rust-openapi-builder/src/lib.rs) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
-OpenAPI 3.1 document builder with Draft 2020-12 JSON Schema derivation (`schemars` 1) and Laravel for Rust 0.4 route introspection (`RouteTable`) and serving.
+OpenAPI 3.1 document builder with Draft 2020-12 JSON Schema derivation (`schemars` 1) and Laravel for Rust 0.5 route introspection (`RouteTable`) and serving.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust = "0.4"
-laravel-rust-openapi-builder = "0.2"
+laravel-rust = "0.5"
+laravel-rust-openapi-builder = "0.3"
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
 ```
@@ -83,7 +83,7 @@ For framework-free usage without `laravel-rust` or `schemars`:
 
 ```toml
 [dependencies]
-laravel-rust-openapi-builder = { version = "0.2", default-features = false }
+laravel-rust-openapi-builder = { version = "0.3", default-features = false }
 ```
 
 ## Documentation
@@ -97,7 +97,7 @@ laravel-rust-openapi-builder = { version = "0.2", default-features = false }
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-openapi-builder` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-openapi-builder` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
